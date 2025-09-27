@@ -1,0 +1,20 @@
+FROM ubuntu:22.04
+
+# Install Wine and dependencies
+RUN dpkg --add-architecture i386 && \
+    apt-get update && \
+    apt-get install -y wine64 wine32 wget
+
+# Create a working directory
+WORKDIR /pepakura
+
+# (Optional) Copy Pepakura installer files into the container
+# COPY PepakuraDesignerInstaller.exe /pepakura/
+# COPY PepakuraViewerInstaller.exe /pepakura/
+
+# Instructions to run the installers via Wine
+# RUN wine /pepakura/PepakuraDesignerInstaller.exe /silent
+# RUN wine /pepakura/PepakuraViewerInstaller.exe /silent
+
+# Default command (modify as needed)
+CMD ["wine", "start"]
